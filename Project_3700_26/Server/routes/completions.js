@@ -2,8 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../util/database');
 const {getCoursesWithPrereqs, replaceCompletions} = require('../util/courseData');
-
-const USER_ID = 1; // M3: replaced by the logged-in user's id
+const authenticateToken = require('../util/authenticateToken');
 
 function isValidCompletionSet(courses, completed) {
     return completed.every(id => {
@@ -13,11 +12,12 @@ function isValidCompletionSet(courses, completed) {
 }
 
 // GET completions
-router.get('/completions', async (req, res) => {
+router.get('/completions', authenticateToken, async (req, res) => {
+    const userId = req.user.id;
     try {
         const [rows] = await pool.query(
             'SELECT course_id FROM completions WHERE user_id = ?',
-            [USER_ID]
+            [userId]
         );
         const ids = rows.map(r => r.course_id);
         res.json(ids);
@@ -27,7 +27,8 @@ router.get('/completions', async (req, res) => {
 });
 
 // PUT replace completions
-router.put('/completions', async (req, res) => {
+router.put('/completions', authenticateToken, async (req, res) => {
+    const userId = req.user.id;
     const courseIds = req.body;
 
     if (!Array.isArray(courseIds)) {
@@ -41,7 +42,7 @@ router.put('/completions', async (req, res) => {
             return res.status(400).json({error: 'Completion list violates prerequisites'});
         }
 
-        await replaceCompletions(pool, USER_ID, courseIds);
+        await replaceCompletions(pool, userId, courseIds);
         res.json(courseIds);
     } catch (err) {
         res.status(500).json({error: err.message});
