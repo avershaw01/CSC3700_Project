@@ -1,60 +1,68 @@
-@baseUrl = http://localhost:3000/api
+@baseUrl = http://localhost:3002/api
+@authUrl = http://localhost:3001
 
-### GET all courses
-GET {{baseUrl}}/courses
-
-### GET one course
-GET {{baseUrl}}/courses/1
-
-### GET 404
-GET {{baseUrl}}/courses/999
-
-### POST new course
-POST {{baseUrl}}/courses
+### 1. Register a new user
+POST {{authUrl}}/register
 Content-Type: application/json
 
 {
-  "number": "CSC4600",
-  "title": "Cloud Computing",
-  "credits": 3,
-  "description": "Test course",
-  "prerequisites": [5, 9]
+  "userName": "testuser",
+  "password": "password123"
 }
 
-### POST 400 (missing fields)
-POST {{baseUrl}}/courses
+### 2. Login and receive a token
+POST {{authUrl}}/login
 Content-Type: application/json
 
 {
-  "title": "Missing number"
+  "userName": "student1",
+  "password": "password123"
 }
 
-### PUT update course
-PUT {{baseUrl}}/courses/7
-Content-Type: application/json
-
-{
-  "number": "CSC3700",
-  "title": "Advanced Web Application Development",
-  "credits": 3,
-  "description": "Updated",
-  "prerequisites": [3, 5]
-}
-
-### DELETE course
-DELETE {{baseUrl}}/courses/11
-
-### GET completions
+### 3. GET completions without a token (expect 401)
 GET {{baseUrl}}/completions
 
-### PUT completions (valid)
+### 4. GET completions with a valid token (expect 200)
+GET {{baseUrl}}/completions
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 5. PUT completions without a token (expect 401)
 PUT {{baseUrl}}/completions
 Content-Type: application/json
 
-[1, 3, 2]
+[1, 2]
 
-### PUT completions (invalid prereqs) -- should 400
+### 6. PUT completions with a valid token (expect 200)
 PUT {{baseUrl}}/completions
+Authorization: Bearer YOUR_TOKEN_HERE
 Content-Type: application/json
 
-[10]
+[1, 2]
+
+### 7. POST a course without a token (expect 401)
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+  "number": "CSC9999",
+  "title": "Test Course",
+  "credits": 3
+}
+
+### 8. POST a course with a valid token (expect 201)
+POST {{baseUrl}}/courses
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "number": "CSC9999",
+  "title": "Test Course",
+  "credits": 3
+}
+
+### 9. DELETE a course without a token (expect 401)
+DELETE {{baseUrl}}/courses/1
+
+### 10. DELETE a course with a valid token
+DELETE {{baseUrl}}/courses/1
+Authorization: Bearer YOUR_TOKEN_HERE
