@@ -4,7 +4,7 @@ The course scheduler uses a React/Vite client, an Express course API, an Express
 
 ## Current implementation status
 
-The repository includes the AuthServer, JWT middleware, protected completion and course-write routes, the hashed-user seed script, and `Project_3700_26/Server/requests.http`. The React login and registration pages, route guard, and token handling still need to be completed before the full Milestone 3 app can be run end to end.
+The repository includes the AuthServer, JWT middleware, protected completion and course-write routes, the hashed-user seed script, and `Project_3700_26/Server/requests.http`. The React client includes login and registration pages, a protected home route, token storage and authorization headers, and login/logout navigation. Before submission, run the HTTP request walkthrough below, verify separate completion histories for two students, and confirm the setup from a fresh clone.
 
 ## Requirements
 
@@ -149,6 +149,8 @@ Protected course API requests must include `Authorization: Bearer <token>`. The 
 ## HTTP request walkthrough
 
 Use `Project_3700_26/Server/requests.http` with a REST client such as the VS Code REST Client extension. Register or log in to get a token, then replace `YOUR_TOKEN_HERE` in the protected requests with that token. The file covers registration, login, missing-token failures, and authorized completion and course-write requests. Use disposable test data when demonstrating course creation and deletion.
+
+**Review the delete request before sending it:** the current authorized DELETE example targets course ID `1`, which is a real seeded course. Change it to the ID of a disposable course created for the test. The registration example also reuses the username `testuser`; after it succeeds once, use a new username for another successful registration test or expect a `409 Username already taken` response.
 
 ## Presentation checklist
 
