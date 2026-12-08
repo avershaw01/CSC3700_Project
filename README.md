@@ -152,15 +152,6 @@ Use `Project_3700_26/Server/requests.http` with a REST client such as the VS Cod
 
 **Review the delete request before sending it:** the current authorized DELETE example targets course ID `1`, which is a real seeded course. Change it to the ID of a disposable course created for the test. The registration example also reuses the username `testuser`; after it succeeds once, use a new username for another successful registration test or expect a `409 Username already taken` response.
 
-## Presentation checklist
-
-1. Log in as `student1`, mark a course complete, and show the progress summary.
-2. Log out, log in as `student2`, and show that the completion history is separate.
-3. Mark a course complete as `student2` and show the updated summary.
-4. Log out and confirm that the protected home page redirects to login.
-5. Walk through `requests.http` and show the expected response for each request.
-6. Explain how the AuthServer issues a JWT and how the course API verifies it. Both partners should speak during this portion.
-
 ## GitHub submission
 
 Complete and push the final milestone work on the `milestone3` branch. Submit the GitHub repository URL and branch name (`milestone3`) on Brightspace. Both partners submit the same repository URL. Before submitting, verify the setup from a fresh clone using only the steps in this README.
