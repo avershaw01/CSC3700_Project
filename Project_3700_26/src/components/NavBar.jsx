@@ -16,6 +16,7 @@ function NavBar() {
                 <div className="navbar-nav">
                     <Link className="nav-link" to="/">Home</Link>
                     <Link className="nav-link" to="/about">About</Link>
+                    <Link className="nav-link" to="/register">Register New User</Link>
 
                     {isLoggedIn ? (
                         <button className={"nav-link btn btn-link"} type={"button"} onClick={handleLogout}>Logout</button>
