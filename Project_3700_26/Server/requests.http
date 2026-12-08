@@ -24,7 +24,7 @@ GET {{baseUrl}}/completions
 
 ### 4. GET completions with a valid token (expect 200)
 GET {{baseUrl}}/completions
-Authorization: Bearer YOUR_TOKEN_HERE
+Authorization: Bearer YOUR_TOKEN_HERE ### Tokens removed for commit
 
 ### 5. PUT completions without a token (expect 401)
 PUT {{baseUrl}}/completions

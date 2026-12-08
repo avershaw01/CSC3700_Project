@@ -11,7 +11,11 @@ function useFetch(url) {
         // Lets us cancel the request if the component unmounts mid-fetch
         const controller = new AbortController();
 
-        fetch(url, { signal: controller.signal })
+        const token = localStorage.getItem("accessToken");
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers.Authorization = `Bearer ${token}`;
+
+        fetch(url, { signal: controller.signal, headers })
             .then((res) => {
                 // fetch only rejects on network failure, so check HTTP status too
                 if (!res.ok) {
