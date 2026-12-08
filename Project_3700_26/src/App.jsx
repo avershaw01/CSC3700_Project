@@ -9,6 +9,7 @@ function RequireAuth({ children }) {
     if (!token) {
         return <Navigate to="/login" replace />;
     }
+    return children;
 }
 
 function App() {
@@ -16,7 +17,7 @@ function App() {
         <BrowserRouter>
             <NavBar />
             <Routes>
-                <Route path="/" element={<RequireAuth><HomePage /></RequireAuth>}
+                <Route path="/" element={<RequireAuth><HomePage /></RequireAuth>}/>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/about" element={<AboutPage />} />
             </Routes>
